@@ -101,8 +101,13 @@ export function LayoutControls() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button size="icon" aria-label={t("layout.preferences")}>
-          <Settings />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="text-muted-foreground hover:text-foreground"
+          aria-label={t("layout.preferences")}
+        >
+          <Settings className="size-4" />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end">

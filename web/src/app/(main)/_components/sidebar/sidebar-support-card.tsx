@@ -1,29 +1,23 @@
-import Link from "next/link";
+"use client";
 
-import { siX } from "simple-icons";
-
-import { SimpleIcon } from "@/components/simple-icon";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ShieldCheck } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function SidebarSupportCard() {
+  const { t } = useTranslation();
+
   return (
-    <Card size="sm" className="overflow-hidden shadow-none group-data-[collapsible=icon]:hidden">
-      <CardHeader className="min-w-0 px-4">
-        <CardTitle className="truncate text-sm">Looking for something more?</CardTitle>
-        <CardDescription className="line-clamp-2">
-          Open an issue or do reach out to me on&nbsp;
-          <Link
-            href="https://x.com/arhamkhnz"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Reach out on X"
-            className="inline-flex items-center text-foreground"
-          >
-            <SimpleIcon icon={siX} aria-hidden className="size-3 fill-current" />
-          </Link>
-          .
-        </CardDescription>
-      </CardHeader>
-    </Card>
+    <div className="mx-1 mb-1.5 rounded-xl border border-sidebar-border bg-gradient-to-br from-indigo-500/15 via-sidebar-accent/70 to-cyan-500/10 p-3 text-sidebar-foreground group-data-[collapsible=icon]:hidden">
+      <div className="flex items-center gap-1.5">
+        <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-cyan-400/15 text-cyan-300 ring-1 ring-cyan-400/25">
+          <ShieldCheck className="size-3.5" aria-hidden="true" />
+        </span>
+        <span className="truncate font-semibold text-[11px] text-cyan-200 tracking-wide">
+          {t("brand.editionBadge")}
+        </span>
+      </div>
+      <div className="mt-1.5 font-medium text-sidebar-foreground text-xs">{t("brand.editionTitle")}</div>
+      <p className="mt-0.5 text-[10px] text-sidebar-foreground/60 leading-relaxed">{t("brand.editionDesc")}</p>
+    </div>
   );
 }

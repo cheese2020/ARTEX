@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 import { EgressIpNavbar, EgressIpProvider } from "./egress-ip-banner";
 import { LiveClock } from "./live-clock";
+import { PageBreadcrumb } from "./page-breadcrumb";
 import { AccountSwitcher } from "./sidebar/account-switcher";
 import { LayoutControls } from "./sidebar/layout-controls";
 import { SearchDialog } from "./sidebar/search-dialog";
@@ -61,34 +62,48 @@ function MainContentInner({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
 
+  const normalizedPath = (() => {
+    try {
+      return decodeURIComponent(pathname).replace(/\/+$/, "");
+    } catch {
+      return pathname.replace(/\/+$/, "");
+    }
+  })();
+  const hideFooter = normalizedPath === "/chat" || normalizedPath === "/function/repeater";
+
   return (
     <>
       <header
         className={cn(
-          "flex h-12 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12",
-          "[html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:bg-background/50 [html[data-navbar-style=sticky]_&]:backdrop-blur-md",
+          "flex h-14 shrink-0 items-center gap-2 border-border/80 border-b bg-card/85 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-14",
+          "[html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:bg-card/80 [html[data-navbar-style=sticky]_&]:backdrop-blur-md",
         )}
       >
-        <div className="flex min-w-0 w-full items-center gap-3 px-4 lg:gap-4 lg:px-6">
-          <div className="flex shrink-0 items-center gap-1 lg:gap-2">
-            <SidebarTrigger className="-ml-1" />
+        <div className="flex w-full min-w-0 items-center gap-2.5 px-4 lg:gap-3 lg:px-6">
+          <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
+            <SidebarTrigger className="-ml-1 text-muted-foreground hover:text-foreground" />
             <Separator
               orientation="vertical"
-              className="mx-2 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center"
+              className="mx-1 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center"
             />
-            <SearchDialog />
+            <PageBreadcrumb />
           </div>
           <div className="min-w-0 flex-1">
             <EgressIpNavbar />
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
+            <SearchDialog />
             <LiveClock />
             {version && (
-              <span className="font-medium text-muted-foreground text-xs tabular-nums">
-                {t("common.version")} · {version}
+              <span className="hidden rounded-full border border-border/80 bg-muted/50 px-2 py-0.5 font-medium font-mono text-[10px] text-muted-foreground tabular-nums xl:inline-flex">
+                v{version}
               </span>
             )}
             <UpdateBadge />
+            <Separator
+              orientation="vertical"
+              className="mx-0.5 hidden data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center sm:block"
+            />
             <LanguageSwitcher />
             <LayoutControls />
             <ThemeSwitcher />
@@ -96,8 +111,27 @@ function MainContentInner({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
-        {children}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+        {!hideFooter && (
+          <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-border/70 border-t pt-4 text-[11px] text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <span className="inline-block size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="font-medium text-foreground/80">{t("footer.projectTitle")}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span>{t("footer.defenseTag")}</span>
+              {version && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono tabular-nums">
+                    {t("common.version")} {version}
+                  </span>
+                </>
+              )}
+            </div>
+          </footer>
+        )}
       </div>
     </>
   );
