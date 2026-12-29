@@ -12,11 +12,11 @@ export type ResolvedThemeMode = "light" | "dark";
 
 export const THEME_PRESET_OPTIONS = [
   {
-    label: "Default",
+    label: "Cyber Indigo",
     value: "default",
     primary: {
-      light: "oklch(0.205 0 0)",
-      dark: "oklch(0.922 0 0)",
+      light: "oklch(0.475 0.192 258)",
+      dark: "oklch(0.665 0.175 250)",
     },
   },
   {

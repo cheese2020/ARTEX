@@ -216,7 +216,7 @@ export function EnvironmentLifecycleRow({
   const activeSeries = seriesByTab[tab];
 
   const chartConfig: ChartConfig = {
-    primary: { label: activeSeries.primaryLabel, color: "#2563eb" },
+    primary: { label: activeSeries.primaryLabel, color: "#4f46e5" },
     secondary: { label: activeSeries.secondaryLabel, color: activeSeries.secondaryColor },
   };
 
@@ -295,14 +295,14 @@ export function EnvironmentLifecycleRow({
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Day window switcher */}
-          <div className="flex items-center gap-0.5 rounded-md border bg-muted/30 p-0.5">
+          <div className="flex items-center gap-0.5 rounded-full border border-border/70 bg-muted/40 p-0.5">
             {WINDOW_OPTIONS.map((w) => (
               <button
                 type="button"
                 key={w}
                 onClick={() => setDays(w)}
                 className={cn(
-                  "rounded px-2 py-0.5 font-medium text-[11px] transition-colors",
+                  "rounded-full px-2.5 py-0.5 font-medium text-[11px] transition-all",
                   days === w
                     ? "bg-background text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground",
@@ -321,10 +321,10 @@ export function EnvironmentLifecycleRow({
                 key={item.id}
                 onClick={() => setTab(item.id)}
                 className={cn(
-                  "rounded-md border px-2.5 py-1 text-xs transition-colors",
+                  "rounded-full border px-3 py-1 font-medium text-xs transition-all",
                   tab === item.id
-                    ? "border-border bg-muted font-medium text-foreground"
-                    : "border-border/60 bg-background/60 text-muted-foreground hover:text-foreground",
+                    ? "border-primary/30 bg-primary text-primary-foreground shadow-xs"
+                    : "border-border/70 bg-background/80 text-muted-foreground hover:border-border hover:text-foreground",
                 )}
               >
                 {item.label}
@@ -339,8 +339,8 @@ export function EnvironmentLifecycleRow({
         <AreaChart data={buckets} margin={{ top: 10, right: 12, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id="dashTrendPrimaryFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2563eb" stopOpacity={0.22} />
-              <stop offset="100%" stopColor="#2563eb" stopOpacity={0.01} />
+              <stop offset="0%" stopColor="#4f46e5" stopOpacity={0.24} />
+              <stop offset="100%" stopColor="#4f46e5" stopOpacity={0.01} />
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} strokeDasharray="0" strokeOpacity={0.35} />
@@ -372,7 +372,7 @@ export function EnvironmentLifecycleRow({
               let rows: Array<{ label: string; value: number; color: string }>;
               if (tab === "findings") {
                 rows = [
-                  { label: translate("overview.trendSeriesFindings"), value: b.findingsTotal, color: "#2563eb" },
+                  { label: translate("overview.trendSeriesFindings"), value: b.findingsTotal, color: "#4f46e5" },
                   { label: translate("overview.trendSeriesHighCrit"), value: b.findingsHighCrit, color: "#f43f5e" },
                   { label: translate("overview.trendSeriesMedLow"), value: b.findingsMedLow, color: "#f59e0b" },
                   { label: translate("overview.trendSeriesClosed"), value: b.findingsClosed, color: "#10b981" },
@@ -382,7 +382,7 @@ export function EnvironmentLifecycleRow({
                   {
                     label: translate("overview.trendSeriesContainersCreated"),
                     value: b.containersCreated,
-                    color: "#2563eb",
+                    color: "#4f46e5",
                   },
                   {
                     label: translate("overview.trendSeriesContainersRunning"),
@@ -397,12 +397,12 @@ export function EnvironmentLifecycleRow({
                   {
                     label: translate("overview.trendSeriesSessionContainers"),
                     value: b.containersSession,
-                    color: "#0ea5e9",
+                    color: "#06b6d4",
                   },
                 ];
               } else {
                 rows = [
-                  { label: translate("overview.trendSeriesTasksCreated"), value: b.tasksCreated, color: "#2563eb" },
+                  { label: translate("overview.trendSeriesTasksCreated"), value: b.tasksCreated, color: "#4f46e5" },
                   { label: translate("overview.trendSeriesTasksCompleted"), value: b.tasksCompleted, color: "#10b981" },
                   { label: translate("overview.trendSeriesFindings"), value: b.findingsTotal, color: "#f59e0b" },
                   { label: translate("overview.trendSeriesClosed"), value: b.findingsClosed, color: "#14b8a6" },
@@ -432,11 +432,11 @@ export function EnvironmentLifecycleRow({
           <Area
             type="linear"
             dataKey={activeSeries.primaryKey}
-            stroke="#2563eb"
+            stroke="#4f46e5"
             strokeWidth={2}
             fill="url(#dashTrendPrimaryFill)"
             dot={false}
-            activeDot={{ r: 4, fill: "#2563eb", stroke: "var(--background)", strokeWidth: 2 }}
+            activeDot={{ r: 4, fill: "#4f46e5", stroke: "var(--background)", strokeWidth: 2 }}
             isAnimationActive={false}
           />
           <Area
@@ -459,15 +459,15 @@ export function EnvironmentLifecycleRow({
           <span className="tabular-nums">{footerSummary}</span>
           {sandboxBadge}
           {tab === "lifecycle" && activeRetests.length > 0 && (
-            <span className="inline-flex items-center gap-1 text-blue-500 dark:text-blue-400">
-              <span className="inline-block size-1.5 animate-pulse rounded-full bg-blue-500" />
+            <span className="inline-flex items-center gap-1 text-primary">
+              <span className="inline-block size-1.5 animate-pulse rounded-full bg-primary" />
               {translate("overview.activeRetests", { count: activeRetests.length })}
             </span>
           )}
         </div>
         <Link
           href={footerHref}
-          className="inline-flex items-center gap-0.5 font-medium text-foreground/80 transition-colors hover:text-foreground"
+          className="inline-flex items-center gap-0.5 font-medium text-primary/90 transition-colors hover:text-primary"
         >
           {footerLinkLabel}
           <ArrowUpRightIcon className="size-3.5" />

@@ -240,4 +240,8 @@ export const overviewMessages = {
   "overview.sandboxUnavailable": ["Docker 不可用", "Docker unavailable"],
   "overview.sandboxLocal": ["本地模式", "Local mode"],
   "overview.activeRetests": ["复测中 {{count}}", "{{count}} retesting"],
+  "overview.liveStatus": ["系统运行正常 · 实时遥测", "System Operational · Live Telemetry"],
+  "overview.quickNewTask": ["任务中心", "Task Center"],
+  "overview.quickChat": ["智能体对话", "Agent Chat"],
+  "overview.quickFindings": ["漏洞发现", "Findings"],
 } satisfies Record<string, readonly [string, string]>;

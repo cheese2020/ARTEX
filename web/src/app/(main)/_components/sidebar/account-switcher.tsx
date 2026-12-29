@@ -46,10 +46,17 @@ export function AccountSwitcher({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Avatar className="size-8 rounded-lg">
-            <AvatarImage src={activeUser.avatar || undefined} alt={activeUser.name} />
-            <AvatarFallback>{getInitials(activeUser.name)}</AvatarFallback>
-          </Avatar>
+          <button
+            type="button"
+            className="rounded-full ring-2 ring-transparent transition hover:ring-primary/35 focus-visible:outline-none focus-visible:ring-primary/50"
+          >
+            <Avatar className="size-8 rounded-full">
+              <AvatarImage src={activeUser.avatar || undefined} alt={activeUser.name} />
+              <AvatarFallback className="bg-gradient-to-br from-indigo-600 to-cyan-500 font-semibold text-white text-xs">
+                {getInitials(activeUser.name)}
+              </AvatarFallback>
+            </Avatar>
+          </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-56 space-y-1 rounded-lg" side="bottom" align="end" sideOffset={4}>
           {users.map((user) => (

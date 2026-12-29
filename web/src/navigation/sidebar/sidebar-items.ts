@@ -60,6 +60,7 @@ export type NavMainItem = NavMainLinkItem | NavMainParentItem;
 
 export interface NavGroup {
   id: number;
+  labelKey: string;
   label?: string;
   items: NavMainItem[];
 }
@@ -67,25 +68,41 @@ export interface NavGroup {
 export const sidebarItems: NavGroup[] = [
   {
     id: 1,
-    label: "功能",
+    labelKey: "nav.group.command",
+    label: "态势与指挥",
     items: [
       { id: "dashboard", title: "仪表盘", url: "/dashboard", icon: LayoutDashboard },
       { id: "chat", title: "对话", url: "/chat", icon: MessageSquare },
       { id: "tasks", title: "任务", url: "/function/tasks", icon: Target },
       { id: "schedules", title: "计划任务", url: "/function/schedules", icon: CalendarClock },
+    ],
+  },
+  {
+    id: 2,
+    labelKey: "nav.group.operations",
+    label: "安全分析",
+    items: [
       { id: "findings", title: "发现", url: "/function/findings", icon: Bug },
       { id: "traffic", title: "流量", url: "/function/traffic", icon: Activity },
       { id: "repeater", title: "请求重发", url: "/function/repeater", icon: Repeat },
       { id: "commands", title: "工具执行", url: "/function/commands", icon: Terminal },
       { id: "llm-records", title: "LLM 录制", url: "/function/llm-records", icon: Radio },
+    ],
+  },
+  {
+    id: 3,
+    labelKey: "nav.group.assets",
+    label: "资产与空间",
+    items: [
       { id: "assets", title: "资产", url: "/function/assets", icon: Network },
       { id: "sync", title: "资产同步", url: "/function/sync", icon: FolderSync },
       { id: "workspace", title: "工作空间", url: "/function/workspace", icon: FolderOpen },
     ],
   },
   {
-    id: 2,
-    label: "系统",
+    id: 4,
+    labelKey: "nav.group.platform",
+    label: "引擎与平台",
     items: [
       { id: "llm", title: "LLM", url: "/system/llm", icon: Brain },
       { id: "agents", title: "Agent", url: "/system/agents", icon: Bot },
@@ -108,7 +125,7 @@ export const sidebarItems: NavGroup[] = [
 export function getSidebarItems(t: (key: string) => string): NavGroup[] {
   return sidebarItems.map((group) => ({
     ...group,
-    label: t(group.id === 1 ? "nav.features" : "nav.system"),
+    label: t(group.labelKey),
     items: group.items.map((item) => ({
       ...item,
       title: t(`nav.${item.id}`),

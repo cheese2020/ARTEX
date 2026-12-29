@@ -23,7 +23,13 @@ export function ThemeSwitcher() {
   };
 
   return (
-    <Button size="icon" onClick={cycleTheme} aria-label={t("theme.cycle", { theme: t(`theme.${themeMode}`) })}>
+    <Button
+      variant="ghost"
+      size="icon"
+      className="text-muted-foreground hover:text-foreground"
+      onClick={cycleTheme}
+      aria-label={t("theme.cycle", { theme: t(`theme.${themeMode}`) })}
+    >
       {/* SYSTEM */}
       <Monitor className="hidden [html[data-theme-mode=system]_&]:block" />
 
